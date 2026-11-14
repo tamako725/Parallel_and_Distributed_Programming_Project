@@ -1,0 +1,60 @@
+diff --git a/vggt/layers/rope.py b/vggt/layers/rope.py
+--- a/vggt/layers/rope.py
++++ b/vggt/layers/rope.py
+@@ -49,10 +49,11 @@ class PositionGetter:
+             Tensor of shape (batch_size, height*width, 2) containing y,x coordinates
+             for each position in the grid, repeated for each batch item.
+         """
+-        if (height, width) not in self.position_cache:
+-            y_coords = torch.arange(height, device=device)
+-            x_coords = torch.arange(width, device=device)
+-            positions = torch.cartesian_prod(y_coords, x_coords)
+-            self.position_cache[height, width] = positions
++        cache_key = (height, width, device)
++        if cache_key not in self.position_cache:
++            # torch.arange has no S4000 kernel in torch_musa 2.9.1.post1.
++            y_coords = torch.arange(height)
++            x_coords = torch.arange(width)
++            positions = torch.cartesian_prod(y_coords, x_coords).to(device)
++            self.position_cache[cache_key] = positions
+
+-        cached_positions = self.position_cache[height, width]
++        cached_positions = self.position_cache[cache_key]
+         return cached_positions.view(1, height * width, 2).expand(batch_size, -1, -1).clone()
+@@ -100,11 +101,11 @@ class RotaryPositionEmbedding2D(nn.Module):
+         if cache_key not in self.frequency_cache:
+             # Compute frequency bands
+-            exponents = torch.arange(0, dim, 2, device=device).float() / dim
++            exponents = torch.arange(0, dim, 2).float().to(device) / dim
+             inv_freq = 1.0 / (self.base_frequency**exponents)
+
+             # Generate position-dependent frequencies
+-            positions = torch.arange(seq_len, device=device, dtype=inv_freq.dtype)
++            positions = torch.arange(seq_len, dtype=inv_freq.dtype).to(device)
+             angles = torch.einsum("i,j->ij", positions, inv_freq)
+diff --git a/vggt/heads/utils.py b/vggt/heads/utils.py
+--- a/vggt/heads/utils.py
++++ b/vggt/heads/utils.py
+@@ -46,7 +46,9 @@ def make_sincos_pos_embed(embed_dim: int, pos: torch.Tensor, omega_0: float = 10
+     """
+     assert embed_dim % 2 == 0
+     device = pos.device
+-    omega = torch.arange(embed_dim // 2, dtype=torch.float32 if device.type == "mps" else torch.double, device=device)
++    # Generate the small coordinate tensor on CPU because torch.arange has no
++    # S4000 kernel in torch_musa 2.9.1.post1.
++    omega = torch.arange(embed_dim // 2, dtype=torch.float32 if device.type == "mps" else torch.double).to(device)
+     omega /= embed_dim / 2.0
+     omega = 1.0 / omega_0**omega  # (D/2,)
+@@ -99,8 +101,10 @@ def create_uv_grid(
+     bottom_y = span_y * (height - 1) / height
+
+     # Generate 1D coordinates
+-    x_coords = torch.linspace(left_x, right_x, steps=width, dtype=dtype, device=device)
+-    y_coords = torch.linspace(top_y, bottom_y, steps=height, dtype=dtype, device=device)
++    # The S4000 torch_musa wheel also lacks a device linspace kernel. These
++    # grids are tiny, deterministic metadata, so CPU generation is appropriate.
++    x_coords = torch.linspace(left_x, right_x, steps=width, dtype=dtype).to(device)
++    y_coords = torch.linspace(top_y, bottom_y, steps=height, dtype=dtype).to(device)
+
+     # Create 2D meshgrid (width x height) and stack into UV
+     uu, vv = torch.meshgrid(x_coords, y_coords, indexing="xy")

@@ -1,0 +1,24 @@
+# Local environments and package caches
+env*/
+pip-cache/
+hf-cache/
+__pycache__/
+*.py[cod]
+
+# Extracted vendor images and packages
+s4000-image-layers/
+s4000-wheels/
+*.whl
+*.tar.gz
+
+# Upstream model checkout and downloaded weights
+vggt/
+models/
+checkpoints/
+
+# Generated runtime artifacts
+outputs/
+*.pt
+*.pth
+*.safetensors
+*.so
