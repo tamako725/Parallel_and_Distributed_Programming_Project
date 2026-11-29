@@ -1,0 +1,107 @@
+{
+  "model_id": "facebook/VGGT-1B",
+  "model_revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+  "vggt_source_revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+  "input_images": [
+    "/home/group2/Parallel_and_Distributed_Programming_Project/vggt/examples/kitchen/images/00.png"
+  ],
+  "input_sha256": {
+    "/home/group2/Parallel_and_Distributed_Programming_Project/vggt/examples/kitchen/images/00.png": "54527a575988094058cdc1975b421c48e0f446726473d0ac21ea55ecb24e96a7"
+  },
+  "python": "3.10.12",
+  "torch": "2.3.1+cu121",
+  "torchvision": "0.18.1+cu121",
+  "cuda_runtime": "12.1",
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "device_total_memory_mib": 40441.375,
+  "dtype": "torch.float16",
+  "tf32_enabled": false,
+  "load_seconds": 65.11255904193968,
+  "forward_seconds": 6.679023429751396,
+  "cold_forward_seconds": 6.679023429751396,
+  "warmup_runs": 3,
+  "benchmark": {
+    "runs": 10,
+    "mean_seconds": 0.10694095492362976,
+    "median_seconds": 0.10563131817616522,
+    "min_seconds": 0.10522356303408742,
+    "max_seconds": 0.11286929901689291,
+    "p95_seconds": 0.11286929901689291,
+    "std_seconds": 0.0026279219678444015
+  },
+  "peak_memory_mib": 6978.7392578125,
+  "predictions_sha256": "06d230b7442d914e7cf2ffef05f79d15c1b67e76c66adcbd0a31379d59a0f42c",
+  "outputs": {
+    "pose_enc": {
+      "shape": [
+        1,
+        1,
+        9
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "min": -2.8923757781740278e-05,
+      "max": 0.9999873042106628,
+      "mean": 0.28952085971832275,
+      "finite": true
+    },
+    "depth": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "min": 0.5432570576667786,
+      "max": 2.048827886581421,
+      "mean": 1.1668740510940552,
+      "finite": true
+    },
+    "depth_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "min": 1.0,
+      "max": 9.215449333190918,
+      "mean": 4.165750980377197,
+      "finite": true
+    },
+    "world_points": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        3
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "min": -0.9412688612937927,
+      "max": 2.136261463165283,
+      "mean": 0.3596407175064087,
+      "finite": true
+    },
+    "world_points_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "min": 1.0,
+      "max": 12.927253723144531,
+      "mean": 5.239551067352295,
+      "finite": true
+    }
+  }
+}
