@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "torch_version": "2.3.1+cu121",
+  "reference": {
+    "label": "MTT S4000 FP16 autocast",
+    "path": "measure/outputs/precision-fp16/predictions.pt",
+    "sha256": "0140e878925785bc4dc272d3435329d39afeb987824ad0e66f228fb7b833b5d4"
+  },
+  "candidate": {
+    "label": "NVIDIA A100 FP16 autocast",
+    "path": "outputs/a100-deployment/predictions.pt",
+    "sha256": "06d230b7442d914e7cf2ffef05f79d15c1b67e76c66adcbd0a31379d59a0f42c"
+  },
+  "absolute_error_thresholds": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "outputs": {
+    "depth": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        1
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 1.1666909020133132,
+      "candidate_mean": 1.1668740212437334,
+      "mean_signed_error": 0.00018311923042030144,
+      "mae": 0.0002783846799273946,
+      "rmse": 0.00048205928870012475,
+      "max_abs_error": 0.012642383575439453,
+      "max_abs_error_flat_index": 46448,
+      "p50_abs_error": 0.0001214742660522461,
+      "p95_abs_error": 0.001024007797241211,
+      "p99_abs_error": 0.0016027724742889438,
+      "relative_l2_error": 0.00038418283929486923,
+      "cosine_similarity": 0.9999999448110461,
+      "fraction_abs_error_le_0.0001": 0.41618312189740764,
+      "fraction_abs_error_le_0.001": 0.9465085493656922,
+      "fraction_abs_error_le_0.01": 0.9999779371207943
+    },
+    "depth_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 4.163782349187106,
+      "candidate_mean": 4.165751388426059,
+      "mean_signed_error": 0.0019690392389523676,
+      "mae": 0.003684459942451052,
+      "rmse": 0.0074963040573825185,
+      "max_abs_error": 0.17536234855651855,
+      "max_abs_error_flat_index": 60726,
+      "p50_abs_error": 0.0016341209411621094,
+      "p95_abs_error": 0.013588905334472656,
+      "p99_abs_error": 0.02471196413040172,
+      "relative_l2_error": 0.0014732374004592706,
+      "cosine_similarity": 0.9999990289474335,
+      "fraction_abs_error_le_0.0001": 0.31099834528405956,
+      "fraction_abs_error_le_0.001": 0.43311638168781025,
+      "fraction_abs_error_le_0.01": 0.9061555432984004
+    },
+    "pose_enc": {
+      "shape": [
+        1,
+        1,
+        9
+      ],
+      "num_elements": 9,
+      "reference_dtype": "torch.float16",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 0.289551039536794,
+      "candidate_mean": 0.2895208451642854,
+      "mean_signed_error": -3.019437250865546e-05,
+      "mae": 3.377204009464347e-05,
+      "rmse": 8.451126007002394e-05,
+      "max_abs_error": 0.0002525448799133301,
+      "max_abs_error_flat_index": 7,
+      "p50_abs_error": 7.033348083496094e-06,
+      "p95_abs_error": 0.00015701675729360424,
+      "p99_abs_error": 0.0002334392553893849,
+      "relative_l2_error": 0.0001661519849288662,
+      "cosine_similarity": 0.9999999889761024,
+      "fraction_abs_error_le_0.0001": 0.8888888888888888,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    },
+    "world_points": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        3
+      ],
+      "num_elements": 543900,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 0.3596034621672993,
+      "candidate_mean": 0.359640714069141,
+      "mean_signed_error": 3.725190184169432e-05,
+      "mae": 0.00034115704544441486,
+      "rmse": 0.0012277068770262442,
+      "max_abs_error": 0.09274530410766602,
+      "max_abs_error_flat_index": 26372,
+      "p50_abs_error": 0.00015194714069366455,
+      "p95_abs_error": 0.0010914802551269531,
+      "p99_abs_error": 0.0021352767944335938,
+      "relative_l2_error": 0.0015953109473636352,
+      "cosine_similarity": 0.9999987842626177,
+      "fraction_abs_error_le_0.0001": 0.38787644787644787,
+      "fraction_abs_error_le_0.001": 0.9417852546423975,
+      "fraction_abs_error_le_0.01": 0.9983416069130355
+    },
+    "world_points_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 5.232743729099804,
+      "candidate_mean": 5.2395508643802335,
+      "mean_signed_error": 0.006807135280429232,
+      "mae": 0.007476389487672102,
+      "rmse": 0.011461809048025587,
+      "max_abs_error": 0.16218090057373047,
+      "max_abs_error_flat_index": 63327,
+      "p50_abs_error": 0.0037717819213867188,
+      "p95_abs_error": 0.024198532104492188,
+      "p99_abs_error": 0.0315399169921875,
+      "relative_l2_error": 0.001766091504334913,
+      "cosine_similarity": 0.9999994846983408,
+      "fraction_abs_error_le_0.0001": 0.2889520132377275,
+      "fraction_abs_error_le_0.001": 0.36934914506343075,
+      "fraction_abs_error_le_0.01": 0.6651847766133481
+    }
+  }
+}

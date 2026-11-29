@@ -1,0 +1,72 @@
+{
+  "depth": {
+    "num_elements": 181300,
+    "reference_dtype": "torch.float32",
+    "candidate_dtype": "torch.float32",
+    "MAE": 0.0,
+    "RMSE": 0.0,
+    "Max_Abs_Error": 0.0,
+    "P95_Abs_Error": 0.0,
+    "P99_Abs_Error": 0.0,
+    "Relative_L2_Error": 0.0,
+    "Cosine_Similarity": 0.9999999999999509,
+    "Reference_L2_Norm": 534.2707469309246,
+    "Candidate_L2_Norm": 534.2707469309246
+  },
+  "depth_conf": {
+    "num_elements": 181300,
+    "reference_dtype": "torch.float32",
+    "candidate_dtype": "torch.float32",
+    "MAE": 0.0,
+    "RMSE": 0.0,
+    "Max_Abs_Error": 0.0,
+    "P95_Abs_Error": 0.0,
+    "P99_Abs_Error": 0.0,
+    "Relative_L2_Error": 0.0,
+    "Cosine_Similarity": 0.9999999999999614,
+    "Reference_L2_Norm": 2166.573167042039,
+    "Candidate_L2_Norm": 2166.573167042039
+  },
+  "pose_enc": {
+    "num_elements": 9,
+    "reference_dtype": "torch.float16",
+    "candidate_dtype": "torch.float16",
+    "MAE": 0.0,
+    "RMSE": 0.0,
+    "Max_Abs_Error": 0.0,
+    "P95_Abs_Error": 0.0,
+    "P99_Abs_Error": 0.0,
+    "Relative_L2_Error": 0.0,
+    "Cosine_Similarity": 0.9999999999999999,
+    "Reference_L2_Norm": 1.5259148442831778,
+    "Candidate_L2_Norm": 1.5259148442831778
+  },
+  "world_points": {
+    "num_elements": 543900,
+    "reference_dtype": "torch.float32",
+    "candidate_dtype": "torch.float32",
+    "MAE": 0.0,
+    "RMSE": 0.0,
+    "Max_Abs_Error": 0.0,
+    "P95_Abs_Error": 0.0,
+    "P99_Abs_Error": 0.0,
+    "Relative_L2_Error": 0.0,
+    "Cosine_Similarity": 0.9999999999999134,
+    "Reference_L2_Norm": 567.5562003384349,
+    "Candidate_L2_Norm": 567.5562003384349
+  },
+  "world_points_conf": {
+    "num_elements": 181300,
+    "reference_dtype": "torch.float32",
+    "candidate_dtype": "torch.float32",
+    "MAE": 0.0,
+    "RMSE": 0.0,
+    "Max_Abs_Error": 0.0,
+    "P95_Abs_Error": 0.0,
+    "P99_Abs_Error": 0.0,
+    "Relative_L2_Error": 0.0,
+    "Cosine_Similarity": 0.9999999999999487,
+    "Reference_L2_Norm": 2763.368925389458,
+    "Candidate_L2_Norm": 2763.368925389458
+  }
+}
