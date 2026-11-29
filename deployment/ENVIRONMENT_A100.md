@@ -123,3 +123,7 @@ env-a100/bin/python deployment/run_vggt_a100.py \
 ### 输出 dtype 说明
 
 A100 的 `pose_enc` 为 FP32，而摩尔侧摘要记录为 FP16；其余四类输出两侧均为 FP32。VGGT 源码在相机、深度和点图头外使用 `torch.cuda.amp.autocast(enabled=False)`，该上下文只控制 CUDA，不能等价控制 MUSA，因此这是需要在后续精度分析中单独记录的平台行为差异。进行逐元素比较时应先统一转换为 FP32，不能以序列化文件是否逐位相同作为一致性标准。
+
+## 后续精度对比更新
+
+现已取得摩尔侧完整 FP16 预测张量，并在 A100 服务器上完成逐元素比较。比较脚本为 deployment/compare_predictions.py，完整指标位于 comparison/results/mtt-s4000-vs-a100-fp16.json 和对应 CSV；分析结论见 comparison/README.md。此前“只能比较摘要均值”的说明仅记录 A100 初始部署时的状态。

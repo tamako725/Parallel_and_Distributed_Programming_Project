@@ -85,3 +85,7 @@ python run_vggt_musa.py \
 ~~~
 
 连接凭据、VPN 信息和 GitHub token 不在仓库中，也不应提交。
+
+## 中期报告
+
+- reports/midterm-report.md

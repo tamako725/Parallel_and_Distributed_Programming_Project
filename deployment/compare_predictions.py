@@ -162,7 +162,7 @@ def main() -> None:
         *(f"fraction_abs_error_le_{threshold:g}" for threshold in ABSOLUTE_THRESHOLDS),
     ]
     with args.csv_output.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator=chr(10))
         writer.writeheader()
         for row in rows:
             row = dict(row)
