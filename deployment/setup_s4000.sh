@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 ROOT=/root/autodl-tmp/vggt-group2
 ENV_PREFIX=$ROOT/env211
 WHEEL_DIR=$ROOT/s4000-wheels
@@ -35,6 +36,16 @@ if [ ! -d "$ROOT/vggt" ]; then
   mv "$ROOT/vggt-$VGGT_COMMIT" "$ROOT/vggt"
 fi
 "$ENV_PREFIX/bin/python" -m pip install --no-deps -e "$ROOT/vggt"
+
+OPT_PATCH=$SCRIPT_DIR/vggt_musa_inference_optimization.patch
+if patch --dry-run -d "$ROOT/vggt" -p1 < "$OPT_PATCH" >/dev/null 2>&1; then
+  patch -d "$ROOT/vggt" -p1 < "$OPT_PATCH"
+elif patch --dry-run -R -d "$ROOT/vggt" -p1 < "$OPT_PATCH" >/dev/null 2>&1; then
+  echo "VGGT MUSA inference optimization patch already applied"
+else
+  echo "Cannot apply or verify $OPT_PATCH" >&2
+  exit 1
+fi
 
 # The host MCCL 2.1.3 lacks symbols referenced at import time by the wheel.
 # VGGT is single-GPU and never calls MCCL; the shim deliberately returns errors

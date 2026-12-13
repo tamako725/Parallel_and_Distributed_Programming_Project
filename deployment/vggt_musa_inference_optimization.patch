@@ -1,0 +1,55 @@
+--- a/vggt/models/aggregator.py
++++ b/vggt/models/aggregator.py
+@@ -228,7 +228,7 @@
+             # do not use position embedding for special tokens (camera and register tokens)
+             # so set pos to 0 for the special tokens
+             pos = pos + 1
+-            pos_special = torch.zeros(B * S, self.patch_start_idx, 2).to(images.device).to(pos.dtype)
++            pos_special = torch.zeros(B * S, self.patch_start_idx, 2, device=images.device, dtype=pos.dtype)
+             pos = torch.cat([pos_special, pos], dim=1)
+
+         # update P because we added special tokens
+--- a/vggt/layers/rope.py
++++ b/vggt/layers/rope.py
+@@ -174,7 +174,7 @@
+         feature_dim = tokens.size(-1) // 2
+
+         # Get frequency components
+-        max_position = int(positions.max()) + 1
++        max_position = positions.shape[-2]
+         cos_comp, sin_comp = self._compute_frequency_components(feature_dim, max_position, tokens.device, tokens.dtype)
+
+         # Split features for vertical and horizontal processing
+--- a/vggt/heads/dpt_head.py
++++ b/vggt/heads/dpt_head.py
+@@ -62,6 +62,8 @@
+         self.feature_only = feature_only
+         self.down_ratio = down_ratio
+         self.intermediate_layer_idx = intermediate_layer_idx
++        self._pos_embed_cache = {}
++        self._pos_embed_cache_limit = 16
+
+         self.norm = nn.LayerNorm(dim_in)
+
+@@ -252,11 +254,16 @@
+         """
+         patch_w = x.shape[-1]
+         patch_h = x.shape[-2]
+-        pos_embed = create_uv_grid(patch_w, patch_h, aspect_ratio=W / H, dtype=x.dtype, device=x.device)
+-        pos_embed = position_grid_to_embed(pos_embed, x.shape[1])
+-        pos_embed = pos_embed * ratio
+-        pos_embed = pos_embed.permute(2, 0, 1)[None].expand(x.shape[0], -1, -1, -1)
+-        return x + pos_embed
++        cache_key = (patch_w, patch_h, W, H, x.shape[1], x.dtype, x.device, ratio)
++        pos_embed = self._pos_embed_cache.get(cache_key)
++        if pos_embed is None:
++            pos_embed = create_uv_grid(patch_w, patch_h, aspect_ratio=W / H, dtype=x.dtype, device=x.device)
++            pos_embed = position_grid_to_embed(pos_embed, x.shape[1])
++            pos_embed = (pos_embed * ratio).permute(2, 0, 1)[None]
++            if len(self._pos_embed_cache) >= self._pos_embed_cache_limit:
++                self._pos_embed_cache.pop(next(iter(self._pos_embed_cache)))
++            self._pos_embed_cache[cache_key] = pos_embed
++        return x + pos_embed.expand(x.shape[0], -1, -1, -1)
+
+     def scratch_forward(self, features: List[torch.Tensor]) -> torch.Tensor:
+         """

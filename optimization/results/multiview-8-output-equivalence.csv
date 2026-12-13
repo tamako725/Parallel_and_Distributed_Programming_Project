@@ -1,0 +1,6 @@
+output,shape,num_elements,reference_dtype,candidate_dtype,reference_mean,candidate_mean,mean_signed_error,mae,rmse,max_abs_error,max_abs_error_flat_index,p50_abs_error,p95_abs_error,p99_abs_error,relative_l2_error,cosine_similarity,fraction_abs_error_le_0.0001,fraction_abs_error_le_0.001,fraction_abs_error_le_0.01
+depth,1x8x350x518x1,1450400,torch.float32,torch.float32,1.1988587539028674,1.1988587539028674,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.9999999999998503,1.0,1.0,1.0
+depth_conf,1x8x350x518,1450400,torch.float32,torch.float32,10.995585267714256,10.995585267714256,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.9999999999997866,1.0,1.0,1.0
+pose_enc,1x8x9,72,torch.float16,torch.float16,0.33279560920264983,0.33279560920264983,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0
+world_points,1x8x350x518x3,4351200,torch.float32,torch.float32,0.3171953519038443,0.3171953519038443,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.9999999999997325,1.0,1.0,1.0
+world_points_conf,1x8x350x518,1450400,torch.float32,torch.float32,12.256726970997013,12.256726970997013,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.9999999999997675,1.0,1.0,1.0

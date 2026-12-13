@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "torch_version": "2.11.0.post1",
+  "reference": {
+    "label": "original",
+    "path": "/root/autodl-tmp/vggt-group2/outputs/deployment-smoke-final/predictions.pt",
+    "sha256": "0140e878925785bc4dc272d3435329d39afeb987824ad0e66f228fb7b833b5d4"
+  },
+  "candidate": {
+    "label": "optimized",
+    "path": "/root/autodl-tmp/vggt-group2/outputs/optimized-poscache/predictions.pt",
+    "sha256": "0140e878925785bc4dc272d3435329d39afeb987824ad0e66f228fb7b833b5d4"
+  },
+  "absolute_error_thresholds": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "outputs": {
+    "depth": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        1
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 1.1666909020133132,
+      "candidate_mean": 1.1666909020133132,
+      "mean_signed_error": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0.0,
+      "max_abs_error_flat_index": 0,
+      "p50_abs_error": 0.0,
+      "p95_abs_error": 0.0,
+      "p99_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 0.9999999999999509,
+      "fraction_abs_error_le_0.0001": 1.0,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    },
+    "depth_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 4.163782349187106,
+      "candidate_mean": 4.163782349187106,
+      "mean_signed_error": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0.0,
+      "max_abs_error_flat_index": 0,
+      "p50_abs_error": 0.0,
+      "p95_abs_error": 0.0,
+      "p99_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 0.9999999999999614,
+      "fraction_abs_error_le_0.0001": 1.0,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    },
+    "pose_enc": {
+      "shape": [
+        1,
+        1,
+        9
+      ],
+      "num_elements": 9,
+      "reference_dtype": "torch.float16",
+      "candidate_dtype": "torch.float16",
+      "reference_mean": 0.289551039536794,
+      "candidate_mean": 0.289551039536794,
+      "mean_signed_error": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0.0,
+      "max_abs_error_flat_index": 0,
+      "p50_abs_error": 0.0,
+      "p95_abs_error": 0.0,
+      "p99_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 0.9999999999999999,
+      "fraction_abs_error_le_0.0001": 1.0,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    },
+    "world_points": {
+      "shape": [
+        1,
+        1,
+        350,
+        518,
+        3
+      ],
+      "num_elements": 543900,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 0.3596034621672993,
+      "candidate_mean": 0.3596034621672993,
+      "mean_signed_error": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0.0,
+      "max_abs_error_flat_index": 0,
+      "p50_abs_error": 0.0,
+      "p95_abs_error": 0.0,
+      "p99_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 0.9999999999999136,
+      "fraction_abs_error_le_0.0001": 1.0,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    },
+    "world_points_conf": {
+      "shape": [
+        1,
+        1,
+        350,
+        518
+      ],
+      "num_elements": 181300,
+      "reference_dtype": "torch.float32",
+      "candidate_dtype": "torch.float32",
+      "reference_mean": 5.232743729099804,
+      "candidate_mean": 5.232743729099804,
+      "mean_signed_error": 0.0,
+      "mae": 0.0,
+      "rmse": 0.0,
+      "max_abs_error": 0.0,
+      "max_abs_error_flat_index": 0,
+      "p50_abs_error": 0.0,
+      "p95_abs_error": 0.0,
+      "p99_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "cosine_similarity": 0.9999999999999487,
+      "fraction_abs_error_le_0.0001": 1.0,
+      "fraction_abs_error_le_0.001": 1.0,
+      "fraction_abs_error_le_0.01": 1.0
+    }
+  }
+}

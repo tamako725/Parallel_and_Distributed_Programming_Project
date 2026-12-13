@@ -80,4 +80,4 @@ VGGT（Visual Geometry Grounded Transformer）是面向单视图或多视图场�
 - `predictions.pt` SHA-256：`0140e878925785bc4dc272d3435329d39afeb987824ad0e66f228fb7b833b5d4`
 - `summary.json` SHA-256：`04b7bede8c9bc02939df6ec638f8ae0226daf7d23b459408e27b65cb3904b801`
 
-这里只完成作业第 1 步模型部署；未开展 A100 精度对比、差异定位、性能分析或优化。
+第 1 步部署、第 2 步 A100 精度对比和第 3 步 S4000 性能优化均已完成；跨平台结果见 `../comparison/README.md`，优化与复现细节见 `../optimization/README.md`。
